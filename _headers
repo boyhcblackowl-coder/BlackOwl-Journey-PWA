@@ -1,0 +1,11 @@
+/*
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+/config.js
+  Cache-Control: no-store
+/sw.js
+  Cache-Control: no-cache
+/api/*
+  Cache-Control: no-store
