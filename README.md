@@ -2,22 +2,21 @@
 
 Digital Recruitment & Onboarding System — JOURNEY 1.1.
 
-## Deployment
+## Cloudflare Workers deployment
 
-Use Cloudflare **Pages** with Git integration (not a Workers Builds project).
+The existing Worker `blackowl-journey-pwa` is now the deployment target. Connect this Git repository and use the following Workers Builds settings:
 
 | Setting | Value |
 | --- | --- |
+| Worker name | `blackowl-journey-pwa` |
 | Production branch | `main` |
-| Framework preset | None |
-| Build command | `exit 0` |
-| Build output directory | `.` |
-| Root directory | Default repository root |
+| Root directory | Leave blank (default repository root) |
+| Build command | `node build-assets.mjs` |
+| Deploy command | `npx wrangler deploy` |
+| Preview command | `npx wrangler preview` (or disable preview builds) |
 
-The same-origin API is implemented by `functions/api/journey.js`. Configure `JOURNEY_GAS_URL` and `JOURNEY_PROXY_SECRET` as Cloudflare Pages server-side secrets, then redeploy. Never put backend credentials, candidate records or documents in the repository.
+The build script stages only the seven intended public assets into `dist`. Wrangler serves those assets via `ASSETS`, and `worker.js` routes POST `/api/journey` through the existing API handler. The API handler and backend contract remain unchanged.
 
-## Release mode
+Set `JOURNEY_GAS_URL` and `JOURNEY_PROXY_SECRET` in the Worker's runtime Variables and Secrets, not build variables. Keep the secret and candidate records out of GitHub. Never upload backend source or credentials to the public asset directory.
 
-`config.js` defaults to demo mode. Set `demo: false` and supply the public OAuth web client ID only after configuring the backend, allowed admin accounts and authorized site origin. Keep production Asana automation disabled until isolated end-to-end testing passes.
-
-The existing source files are preserved. Prefer a private repository for internal project maintenance; access controls for candidate data must be enforced on the backend regardless of repository visibility.
+`config.js` remains in demo mode until backend, admin allowlist and the site's Google OAuth origin are configured. Keep production Asana automation disabled until isolated end-to-end testing passes. The repository's original frontend and Pages handler are preserved.
